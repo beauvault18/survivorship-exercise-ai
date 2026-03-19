@@ -1,0 +1,174 @@
+# Seed sources and endpoints for discovery pipeline
+# Target cancer types: breast, colorectal, prostate, lung, thyroid
+# Based on GLOBOCAN 2022 5-year prevalence (largest survivorship populations)
+# Date window widened to capture established evidence base
+
+date_window:
+  start: "2018-01-01"
+  end: "2026-02-22"
+
+min_pages: 5  # Articles are the reality for this niche (no book-length OA monographs exist)
+min_pages_fallback: 3
+min_file_size_mb: 0.1
+
+# Target cancer types (ordered by global 5-year prevalence)
+target_cancer_types:
+  - breast       # 8.18M 5yr prevalence, 92% survival
+  - colorectal   # 5.77M 5yr prevalence, 65% survival
+  - prostate     # 5.03M 5yr prevalence, 98% survival
+  - lung         # 3.22M 5yr prevalence, 29% survival
+  - thyroid      # 2.91M 5yr prevalence, 98.4% survival
+
+license_allowlist:
+  - "CC BY 4.0"
+  - "CC BY 3.0"
+  - "CC BY 2.5"
+  - "CC BY 2.0"
+  - "CC0 1.0"
+  - "CC0"
+  - "PUBLIC_DOMAIN"
+  - "US Government Public Domain"
+
+sources:
+  doab:
+    name: "Directory of Open Access Books"
+    rest_search: "https://directory.doabooks.org/rest/search"
+    oai_pmh: "https://directory.doabooks.org/oai/"
+    csv_export: "https://directory.doabooks.org/download-export?format=csv"
+    queries:
+      # Breast cancer survivorship
+      - "breast cancer survivorship AND (exercise OR physical activity OR rehabilitation)"
+      - "breast cancer survivor AND (exercise OR physical activity)"
+      - "post-treatment breast cancer AND exercise"
+      - "lymphedema AND exercise AND breast cancer"
+      # Colorectal cancer survivorship
+      - "colorectal cancer survivorship AND (exercise OR physical activity OR rehabilitation)"
+      - "colon cancer survivor AND exercise"
+      - "post-treatment colorectal AND physical activity"
+      # Prostate cancer survivorship
+      - "prostate cancer survivorship AND (exercise OR physical activity OR rehabilitation)"
+      - "prostate cancer AND androgen deprivation AND exercise"
+      - "prostate cancer survivor AND physical activity"
+      # Lung cancer survivorship
+      - "lung cancer survivorship AND (exercise OR physical activity OR rehabilitation)"
+      - "lung cancer AND pulmonary rehabilitation AND exercise"
+      - "post-treatment lung cancer AND physical activity"
+      # Thyroid cancer survivorship
+      - "thyroid cancer survivorship AND (exercise OR physical activity)"
+      - "thyroid cancer survivor AND fatigue AND exercise"
+      # Cross-cutting
+      - "cancer survivorship AND exercise guidelines AND (breast OR colorectal OR prostate OR lung OR thyroid)"
+      - "ACSM cancer exercise guidelines"
+      - "exercise oncology survivorship"
+
+  oapen:
+    name: "OAPEN Library"
+    rest_search: "https://library.oapen.org/rest/search"
+    communities: "https://library.oapen.org/rest/communities/"
+    collections: "https://library.oapen.org/rest/collections/"
+    bulk_metadata: "https://www.oapen.org/article/metadata"
+    queries:
+      # Breast
+      - "breast cancer AND survivorship AND (exercise OR physical activity OR rehabilitation)"
+      - "breast cancer AND exercise AND lymphedema"
+      # Colorectal
+      - "colorectal cancer AND survivorship AND (exercise OR physical activity)"
+      - "colon cancer AND exercise AND survivorship"
+      # Prostate
+      - "prostate cancer AND survivorship AND (exercise OR physical activity)"
+      - "prostate cancer AND androgen deprivation AND exercise"
+      # Lung
+      - "lung cancer AND survivorship AND (exercise OR rehabilitation)"
+      - "lung cancer AND pulmonary rehabilitation"
+      # Thyroid
+      - "thyroid cancer AND survivorship AND (exercise OR physical activity)"
+      # General
+      - "cancer survivorship AND exercise program AND guidelines"
+      - "exercise oncology AND rehabilitation"
+
+  pmc:
+    name: "PubMed Central"
+    oai_pmh: "https://pmc.ncbi.nlm.nih.gov/api/oai/v1/mh/"
+    notes: >
+      Harvest rolling subset, filter by license. Tag as doc_type=article.
+      Focus on systematic reviews, meta-analyses, and RCTs for the 5 target
+      cancer types. Key evidence sources include ACSM roundtable papers,
+      Cochrane reviews, and recent phase 3 trials.
+    filter_keywords:
+      - "breast cancer exercise survivorship"
+      - "colorectal cancer exercise survivorship"
+      - "prostate cancer exercise survivorship"
+      - "lung cancer exercise rehabilitation"
+      - "thyroid cancer exercise fatigue"
+      - "cancer exercise guidelines ACSM"
+      - "exercise oncology systematic review"
+
+  zenodo:
+    name: "Zenodo"
+    api_root: "https://zenodo.org/api/"
+    docs: "https://developers.zenodo.org/"
+    queries:
+      # Breast
+      - "breast cancer survivorship exercise"
+      - "breast cancer physical activity rehabilitation"
+      # Colorectal
+      - "colorectal cancer survivorship exercise"
+      - "colon cancer exercise program"
+      # Prostate
+      - "prostate cancer survivorship exercise"
+      - "prostate cancer androgen deprivation exercise"
+      # Lung
+      - "lung cancer survivorship exercise"
+      - "lung cancer pulmonary rehabilitation"
+      # Thyroid
+      - "thyroid cancer survivorship exercise"
+      # General
+      - "cancer exercise guidelines survivorship"
+      - "exercise oncology evidence"
+
+# Key evidence references (for manual seeding and validation)
+evidence_references:
+  consensus_guidelines:
+    - title: "ACSM Effects of Exercise on Health-Related Outcomes in Those with Cancer"
+      url: "https://acsm.org/wp-content/uploads/2025/02/Effects-of-Exercise-on-Health-Related-Outcomes-in-Those-with-Cancer-PDF.pdf"
+      type: "consensus_guideline"
+
+  safety_gates:
+    - title: "ACS Physical Activity When You Have Cancer"
+      url: "https://www.cancer.org/cancer/supportive-care/nutrition-activity-with-cancer/physical-activity-when-you-have-cancer.html"
+      type: "safety_reference"
+    - title: "ACS Managing Cancer-Related Fatigue"
+      url: "https://www.cancer.org/cancer/managing-cancer/side-effects/fatigue/managing-cancer-related-fatigue.html"
+      type: "safety_reference"
+
+  cancer_specific:
+    colorectal:
+      - title: "Colon Cancer Structured Exercise RCT (NEJM 2025)"
+        url: "https://pubmed.ncbi.nlm.nih.gov/40450658/"
+        type: "phase3_rct"
+        notes: "3-year exercise program improved DFS (HR ~0.72)"
+    breast:
+      - title: "Breast Cancer Lymphedema & Resistance Training (JAMA Network Open)"
+        url: "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2835176"
+        type: "cohort_analysis"
+        notes: "Intense resistance training not associated with increased lymphedema"
+    prostate:
+      - title: "Prostate Cancer ADT Resistance Exercise Meta-Analysis"
+        url: "https://pubmed.ncbi.nlm.nih.gov/36382930/"
+        type: "meta_analysis"
+        notes: "Resistance exercise improves body composition and function on ADT"
+    lung:
+      - title: "Lung Cancer Post-Resection Pulmonary Rehab Meta-Analysis"
+        url: "https://link.springer.com/article/10.1007/s11764-025-01952-9"
+        type: "meta_analysis"
+        notes: "Improvements in lung function, exercise capacity, QoL"
+    thyroid:
+      - title: "Thyroid Cancer Physical Activity, Fatigue, QoL Systematic Review"
+        url: "https://www.mdpi.com/2072-6694/14/15/3657"
+        type: "systematic_review"
+        notes: "Higher PA associated with reduced fatigue"
+
+  epidemiology:
+    - title: "GLOBOCAN 2022 World Fact Sheet"
+      url: "https://gco.iarc.who.int/media/globocan/factsheets/populations/900-world-fact-sheet.pdf"
+      type: "epidemiology"

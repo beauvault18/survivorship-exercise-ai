@@ -1,0 +1,116 @@
+# Survivorship-only classification heuristics and filter rules
+# Focused on 5 target cancer types: breast, colorectal, prostate, lung, thyroid
+
+survivorship_classifier:
+  # Positive signals (increase survivorship score)
+  positive_keywords:
+    # General survivorship
+    - "survivorship"
+    - "cancer survivor"
+    - "cancer survivors"
+    - "after cancer treatment"
+    - "post-treatment"
+    - "post treatment"
+    - "completed curative treatment"
+    - "long-term effects"
+    - "late effects"
+    - "return to work"
+    - "living well beyond cancer"
+    - "cancer-free"
+    - "remission"
+    - "follow-up care"
+    - "exercise oncology"
+    - "cancer rehabilitation"
+    # Breast cancer survivorship
+    - "breast cancer survivor"
+    - "post-mastectomy exercise"
+    - "post-lumpectomy"
+    - "lymphedema and exercise"
+    - "lymphedema resistance training"
+    - "aromatase inhibitor"
+    - "breast cancer fatigue"
+    - "breast cancer quality of life"
+    # Colorectal cancer survivorship
+    - "colorectal cancer survivor"
+    - "colon cancer survivor"
+    - "post-colectomy"
+    - "ostomy and exercise"
+    - "colorectal disease-free survival"
+    - "colorectal cancer exercise"
+    # Prostate cancer survivorship
+    - "prostate cancer survivor"
+    - "post-prostatectomy"
+    - "androgen deprivation therapy"
+    - "ADT and exercise"
+    - "prostate cancer physical function"
+    - "prostate cancer body composition"
+    # Lung cancer survivorship
+    - "lung cancer survivor"
+    - "post-lobectomy"
+    - "post-pneumonectomy"
+    - "pulmonary rehabilitation cancer"
+    - "lung cancer exercise capacity"
+    - "lung cancer dyspnea"
+    - "post-resection exercise"
+    # Thyroid cancer survivorship
+    - "thyroid cancer survivor"
+    - "post-thyroidectomy"
+    - "thyroid cancer fatigue"
+    - "thyroid cancer quality of life"
+    # Evidence-based guidelines
+    - "ACSM exercise guidelines cancer"
+    - "ACS physical activity cancer"
+    - "exercise prescription cancer"
+    - "FITT principle cancer"
+    - "RPE cancer exercise"
+
+  # Negative signals (decrease survivorship score / indicate prehab/during-treatment)
+  negative_keywords:
+    - "prehabilitation"
+    - "prehab"
+    - "during chemotherapy"
+    - "during radiation"
+    - "neoadjuvant"
+    - "adjuvant chemotherapy"
+    - "perioperative"
+    - "pre-surgical"
+    - "before surgery"
+    - "acute toxicity management"
+    - "inpatient rehabilitation"
+    - "palliative care only"
+    - "end of life"
+    - "hospice"
+
+  # Classification thresholds
+  thresholds:
+    survivorship_only: 0.75
+    mixed_lower: 0.45
+
+  # Target cancer types for relevance filtering
+  target_cancer_types:
+    - "breast"
+    - "colorectal"
+    - "colon"
+    - "rectal"
+    - "prostate"
+    - "lung"
+    - "thyroid"
+
+# Third-party content detection
+third_party_detection:
+  credit_indicators:
+    - "©"
+    - "All rights reserved"
+    - "Reprinted with permission"
+    - "Adapted from"
+    - "Source:"
+    - "Courtesy of"
+    - "Figure reproduced from"
+    - "Used with permission"
+    - "Originally published in"
+
+  publisher_carveout_phrases:
+    - "unless indicated otherwise in a credit line"
+    - "third party material"
+    - "images or other third party material"
+    - "not included in the article's Creative Commons licence"

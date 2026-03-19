@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Data artifacts (large files)
+data/raw_pdfs/
+data/ocr_pdfs/
+data/extracted/
+data/embeddings/
+data/chroma/
+data/chunks/
+data/evidence/
+data/web_content/
+
+# Keep knowledge objects (production) and registry (reproducibility)
+!data/knowledge/
+!data/registry/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# Logs
+*.log

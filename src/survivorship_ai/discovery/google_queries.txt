@@ -1,0 +1,32 @@
+# ==============================================================================
+# Google/site: search queries for MANUAL analyst discovery
+# DO NOT scrape Google programmatically — run these in a browser periodically
+# ==============================================================================
+
+# Survivorship-only, CC BY/CC0, PDF, book/thesis terms
+("cancer survivors" OR survivorship OR "after cancer treatment" OR post-treatment)
+(exercise OR "physical activity" OR rehabilitation OR "exercise prescription")
+(thesis OR dissertation OR monograph OR "open access book")
+("creativecommons.org/licenses/by" OR "CC BY" OR "CC0" OR "public domain")
+filetype:pdf
+2024..2026
+
+# DSpace / institutional repositories (OAI + handle patterns)
+(site:.edu OR site:.ac.uk OR site:.se OR site:.org)
+(thesis OR dissertation)
+("cancer survivors" AND exercise)
+("CC BY" OR "Creative Commons Attribution")
+(filetype:pdf)
+2024..2026
+
+# OAPEN / DOAB targeted
+site:library.oapen.org survivorship cancer exercise "Rights"
+site:directory.doabooks.org (cancer AND survivorship AND exercise) "Download Url"
+
+# Zenodo-specific
+site:zenodo.org cancer survivorship exercise thesis filetype:pdf "Creative Commons"
+
+# Karolinska / Swedish thesis repositories
+site:openarchive.ki.se cancer survivorship exercise
+site:gupea.ub.gu.se cancer survivorship exercise
+site:lup.lub.lu.se cancer survivorship exercise
